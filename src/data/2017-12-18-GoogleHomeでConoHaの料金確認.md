@@ -106,40 +106,40 @@ echo makeJson($say_content);
 次に、先ほど作成したプログラムをGoogle Homeで叩けるようにする。  
 
 最初に[Action on Googleのコンソール画面](https://console.actions.google.com/)に行く。
-![1](/media/GoogleHome-ConoHa/conoha-advent1.png)
+![1](/media/GoogleHome-ConoHa/conoha-advent1.webp)
 
 「Add/import Project」をクリックしてプロジェクトの追加を行う。  
 今回はProject nameをConoHa、言語を日本語に設定した。
 
-![2](/media/GoogleHome-ConoHa/conoha-advent2.png)
+![2](/media/GoogleHome-ConoHa/conoha-advent2.webp)
 
 プロジェクトを作成したらいくつか選択肢が出てくるので今回は「Dialogflow」を選択してアプリを作っていきます。
 
-![3](/media/GoogleHome-ConoHa/conoha-advent3.png)
+![3](/media/GoogleHome-ConoHa/conoha-advent3.webp)
 
 Dialogflowのページに行ったらアプリ名をConoHa（おそらくデフォルトで設定されているはず）、言語を日本語に設定してCREATEボタンを押します。  
 この時、デフォルトの言語は日本語ではなくなっているので変更を忘れないように注意しないといけません。
 
-![4](/media/GoogleHome-ConoHa/conoha-advent4.png)
+![4](/media/GoogleHome-ConoHa/conoha-advent4.webp)
 
 次に、左メニューの「Fulfillment」をクリックし、webhookの設定を書きます。  
 最初に作成したプログラムを置いたURLを指定します。
 
-![5](/media/GoogleHome-ConoHa/conoha-advent6.png)
+![5](/media/GoogleHome-ConoHa/conoha-advent6.webp)
 
 次に左メニューの「Intents」に行き、ユーザの言葉に対する動作を設定します。  
 今回は「料金教えて」と話されたら、先ほど設定したwebhookで返って来たデータを喋らせる。という動作をさせたいので画像のように設定しました。  
 ※Fulfillmentの項目でUse webhookを選択したらResponseに何を書いてもwebhookの返答しか返ってこないようでした。
 
-![6](/media/GoogleHome-ConoHa/conoha-advent7.png)
+![6](/media/GoogleHome-ConoHa/conoha-advent7.webp)
 
 最後に左メニューのIntegrationsでGoogle Assistantと連携させたらDialogflowの設定は完了です。  
 
 IntegrationsのページでGoogle Assistantを選択し、UPDATE DRAFTを押します。
 
-![7](/media/GoogleHome-ConoHa/conoha-advent8.png)
+![7](/media/GoogleHome-ConoHa/conoha-advent8.webp)
 
-![8](/media/GoogleHome-ConoHa/conoha-advent9.png)
+![8](/media/GoogleHome-ConoHa/conoha-advent9.webp)
 
 ## 完成
 これで一応完成です。  
@@ -147,12 +147,12 @@ Actions on Googleのコンソールページに戻り、シミュレータで動
 現状、アプリの呼び出し設定ができていないので「テスト用アプリにつないで」という呼び出し方しかできません。  
 設定しようとしたのですが、項目が多くてよく分からなかったです。また後でやります。
 
-![9](/media/GoogleHome-ConoHa/conoha-advent12.png)
+![9](/media/GoogleHome-ConoHa/conoha-advent12.webp)
 
 そして、こんな感じに「料金教えて」と言えば前回支払いのサーバ代金を答えてくれます。  
 Google Homeにアカウントを紐付ければ同じように使用することが出来ました。
 
-![10](/media/GoogleHome-ConoHa/conoha-advent13.png)
+![10](/media/GoogleHome-ConoHa/conoha-advent13.webp)
 
 「1円です」。。。ここ最近ConoHaでサーバを立てていませんでした。。。
 

@@ -56,7 +56,9 @@ export default function BlogPost({ loaderData }: Route.ComponentProps) {
         {children}
       </CodeBlock>
     ),
-    img: ({ node: _node, ...props }) => <img alt="" {...props} style={{ width: "100%" }} />,
+    img: ({ node: _node, ...props }) => (
+      <img alt="" loading="lazy" decoding="async" {...props} style={{ width: "100%" }} />
+    ),
     a: ({ node: _node, ...props }) => (
       <a className="cursor-pointer text-primary underline" target="_blank" rel="noopener noreferrer" {...props} />
     ),

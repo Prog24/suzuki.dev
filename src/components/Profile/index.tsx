@@ -42,7 +42,7 @@ const Profile = () => {
         </div>
         <div className="flex">
           <div className="min-w-[100px]">
-            <img className="size-[100px] rounded-[50%]" src="/icon.png" alt="Icon" />
+            <img className="size-[100px] rounded-[50%]" src="/icon.webp" width={100} height={100} alt="Icon" />
           </div>
           <div className="ml-6">
             <h5 className="m-0 mb-2 text-[1.5rem] leading-[1.334] font-normal tracking-normal text-fg">szk</h5>
