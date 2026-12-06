@@ -9,7 +9,10 @@
 @source not "./data";
 
 @theme {
-  --font-sans: "Roboto", "Helvetica", "Arial", sans-serif;
+  /* Webフォントは読み込まず、OS標準の欧文・和文フォントを使う */
+  --font-sans:
+    system-ui, -apple-system, "Segoe UI", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", Meiryo,
+    sans-serif;
   --spacing: 4px;
 
   --breakpoint-*: initial;

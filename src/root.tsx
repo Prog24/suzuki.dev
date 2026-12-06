@@ -24,7 +24,6 @@ export function Layout({ children }: { children: ReactNode }) {
         <link rel="icon" type="image/png" href="/icon.png" />
         <link rel="apple-touch-icon" href="/icon.png" />
         <link rel="alternate" type="application/rss+xml" title="szk - Blog" href="/rss/feed.xml" />
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700&display=swap" />
         <script async src={`https://www.googletagmanager.com/gtag/js?id=${GA_TRACKING_ID}`} />
         <script
           // biome-ignore lint/security/noDangerouslySetInnerHtml: gtag の初期化スニペット
