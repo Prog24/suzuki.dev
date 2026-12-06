@@ -1,35 +1,17 @@
-import type { NextPage } from "next"
-import { JSX } from "react"
-import { styled } from "@mui/material/styles"
-import { Container, Paper } from "@mui/material"
+import type { ReactNode } from "react"
 import Profile from "src/components/Profile"
+import { Container } from "src/components/ui"
 
-const Root = styled("div")(({ theme }) => ({
-  backgroundColor: theme.palette.background.default,
-}))
-const Content = styled(Container)(({ theme }) => ({
-  [theme.breakpoints.down("md")]: {
-    paddingTop: theme.spacing(2),
-    paddingBottom: theme.spacing(2),
-  },
-  [theme.breakpoints.up("md")]: {
-    paddingTop: theme.spacing(4),
-    paddingBottom: theme.spacing(4),
-  },
-}))
-const CustomPaper = styled(Paper)(({ theme }) => ({
-  padding: theme.spacing(2),
-  borderRadius: theme.spacing(1),
-}))
-
-const BasePage = ({ children }: { children: JSX.Element }) => {
+const BasePage = ({ children }: { children: ReactNode }) => {
   return (
-    <Root>
+    <div className="bg-page">
       <Profile />
-      <Content maxWidth="md">
-        <CustomPaper>{children}</CustomPaper>
-      </Content>
-    </Root>
+      <Container className="py-4 md:py-8">
+        <div className="rounded-[8px] bg-paper [background-image:var(--paper-overlay)] p-4 text-fg shadow-paper transition-shadow duration-300">
+          {children}
+        </div>
+      </Container>
+    </div>
   )
 }
 

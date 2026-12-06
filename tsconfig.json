@@ -22,10 +22,18 @@
       "src/*": [
         "./src/*"
       ]
-    }
+    },
+    "types": [
+      "node",
+      "vite/client"
+    ],
+    "rootDirs": [
+      ".",
+      "./.react-router/types"
+    ]
   },
   "include": [
-    "next-env.d.ts",
+    ".react-router/types/**/*",
     "**/*.ts",
     "**/*.mts",
     "**/*.tsx"

@@ -9,6 +9,11 @@
     "lineWidth": 120,
     "includes": ["**"]
   },
+  "css": {
+    "parser": {
+      "tailwindDirectives": true
+    }
+  },
   "javascript": {
     "formatter": {
       "semicolons": "asNeeded"
