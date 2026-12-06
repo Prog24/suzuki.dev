@@ -23,6 +23,7 @@
   "include": [
     "next-env.d.ts",
     "**/*.ts",
+    "**/*.mts",
     "**/*.tsx"
   ],
   "exclude": [
