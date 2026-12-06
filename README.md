@@ -28,7 +28,7 @@ Node.js と pnpm のバージョンは `.tool-versions` で管理している (C
 `.github/workflows/deploy.yml` が以下のときに自動で公開する。CI (`ci.yml`) のチェックが通ったときだけ `build/client` を `gh-pages` ブランチへ配置し、`suzuki.dev` で公開される。
 
 - `main` にマージ (push) されたとき
-- 毎日 6:00 (JST)。Zenn / note の記事一覧はビルド時に取得するので、その新着を反映するため
+- 毎週月曜 6:00 (JST)。Zenn / note の記事一覧はビルド時に取得するので、その新着を反映するため
 - 手動実行したとき
 
 ```bash

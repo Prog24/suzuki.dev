@@ -4,9 +4,9 @@ on:
   push:
     branches:
       - main
-  # Zenn / note の新着はビルド時に取り込むので、毎日 6:00 (JST) にも作り直す
+  # Zenn / note の新着はビルド時に取り込むので、毎週月曜 6:00 (JST) にも作り直す (cron は UTC なので日曜 21:00)
   schedule:
-    - cron: "0 21 * * *"
+    - cron: "0 21 * * 0"
   workflow_dispatch:
 
 permissions:
