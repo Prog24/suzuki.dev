@@ -21,6 +21,19 @@ pnpm build
 1. `pnpm generate:feeds` が `src/static/rss.json` (トップページの記事一覧) と `public/rss/feed.xml`、`public/sitemap.xml` を生成する
 2. `react-router build` が `build/client` に静的ファイルを書き出す
 
+Node.js と pnpm のバージョンは `.tool-versions` で管理している (CI もここを読む)。
+
+## デプロイ
+
+GitHub Actions の「Deploy to GitHub Pages」ワークフロー (`.github/workflows/deploy.yml`) を手動で実行する。
+`pnpm build` の結果 (`build/client`) を `gh-pages` ブランチへ配置し、`suzuki.dev` で公開される。
+
+```bash
+gh workflow run deploy.yml
+```
+
+Zenn / note の記事一覧はビルド時に取得するので、新しい記事をトップページに出すにもデプロイが必要。
+
 ## 構成
 
 - `src/routes.ts` : ルート定義
