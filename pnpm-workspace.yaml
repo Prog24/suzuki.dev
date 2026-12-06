@@ -1,2 +1,5 @@
 allowBuilds:
   sharp: false
+# 公開から24時間未満のパッケージをインストールしない（サプライチェーン対策）
+# renovate.json の minimumReleaseAge と値を揃えること
+minimumReleaseAge: 1440
