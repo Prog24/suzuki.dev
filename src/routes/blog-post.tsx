@@ -12,6 +12,7 @@ import BasePage from "src/components/BasePage"
 import CodeBlock from "src/components/CodeBlock"
 import { BreadcrumbLink, Breadcrumbs, Chip } from "src/components/ui"
 import { getPost, highlightCodeBlocks } from "src/lib/posts.server"
+import { absoluteUrl, buildMeta, SITE_NAME } from "src/lib/seo"
 import formatDate from "src/utils/formatDate"
 import type { Route } from "./+types/blog-post"
 
@@ -29,26 +30,25 @@ export async function loader({ params }: Route.LoaderArgs) {
 
 export function meta({ loaderData }: Route.MetaArgs) {
   if (!loaderData) {
-    return [{ title: "szk" }]
+    return [{ title: SITE_NAME }]
   }
-  const { title, description, slug } = loaderData.frontmatter
+  const { title, description, slug, date } = loaderData.frontmatter
   return [
-    { title: `${title} - szk` },
-    { name: "description", content: description },
-    { property: "og:type", content: "website" },
-    { property: "og:image", content: `https://og-image-prog24.vercel.app/${title}.png` },
-    { property: "og:description", content: description },
-    { property: "og:url", content: `https://suzuki.dev/blog/${slug}` },
-    { property: "og:title", content: title },
-    { name: "twitter:card", content: "summary_large_image" },
-    { name: "twitter:site", content: "@Prog24_jp" },
-    { name: "twitter:creator", content: "@Prog24_jp" },
+    ...buildMeta({
+      title,
+      // description のない記事はタイトルで代用する
+      description: description ?? title,
+      path: `/blog/${slug}/`,
+      type: "article",
+      image: `https://og-image-prog24.vercel.app/${encodeURIComponent(title)}.png`,
+    }),
+    { property: "article:published_time", content: new Date(date).toISOString() },
   ]
 }
 
 export default function BlogPost({ loaderData }: Route.ComponentProps) {
   const { frontmatter, markdownBody, highlighted } = loaderData
-  const shareUrl = `https://suzuki.dev/blog/${frontmatter.slug}`
+  const shareUrl = absoluteUrl(`/blog/${frontmatter.slug}/`)
 
   const components: Components = {
     code: ({ className, children }) => (
@@ -67,11 +67,12 @@ export default function BlogPost({ loaderData }: Route.ComponentProps) {
       <Breadcrumbs>
         <BreadcrumbLink to="/">HOME</BreadcrumbLink>
         <BreadcrumbLink to="/blog/">blog</BreadcrumbLink>
-        <p className="m-0 text-fg">
-          {frontmatter.title} - posted {formatDate(frontmatter.date)}
-        </p>
+        <p className="m-0 text-fg">{frontmatter.title}</p>
       </Breadcrumbs>
-      <div className="m-2" />
+      <h1 className="m-0 mt-4 text-[1.75rem] leading-[1.3] font-bold text-fg">{frontmatter.title}</h1>
+      <p className="m-0 mt-1 mb-2 text-[0.875rem] text-fg-muted">
+        posted <time dateTime={new Date(frontmatter.date).toISOString()}>{formatDate(frontmatter.date)}</time>
+      </p>
       <Chip label={frontmatter.category} />
       {frontmatter.tags.map((tag) => (
         <Chip label={tag} key={tag} />

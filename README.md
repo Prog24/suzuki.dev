@@ -18,7 +18,7 @@ http://localhost:3000 で確認できる。
 pnpm build
 ```
 
-1. `pnpm generate:feeds` が `src/static/rss.json` (トップページの記事一覧) と `public/rss/feed.xml` を生成する
+1. `pnpm generate:feeds` が `src/static/rss.json` (トップページの記事一覧) と `public/rss/feed.xml`、`public/sitemap.xml` を生成する
 2. `react-router build` が `build/client` に静的ファイルを書き出す
 
 ## 構成
