@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://suzuki.dev/</loc><lastmod>2020-06-27</lastmod></url>
+  <url><loc>https://suzuki.dev/blog/</loc><lastmod>2020-06-27</lastmod></url>
+  <url><loc>https://suzuki.dev/blog/spacy/</loc><lastmod>2020-06-27</lastmod></url>
+  <url><loc>https://suzuki.dev/blog/pandas-datetime/</loc><lastmod>2020-05-26</lastmod></url>
+  <url><loc>https://suzuki.dev/blog/OpenStreetMap-MongoDB/</loc><lastmod>2020-05-11</lastmod></url>
+  <url><loc>https://suzuki.dev/blog/delete-docker-log/</loc><lastmod>2019-07-02</lastmod></url>
+  <url><loc>https://suzuki.dev/blog/spring-training-camp/</loc><lastmod>2019-03-26</lastmod></url>
+  <url><loc>https://suzuki.dev/blog/ConoHa-Remote-Desktop/</loc><lastmod>2018-12-13</lastmod></url>
+  <url><loc>https://suzuki.dev/blog/gitchallenge/</loc><lastmod>2018-09-20</lastmod></url>
+  <url><loc>https://suzuki.dev/blog/1day-intern/</loc><lastmod>2018-05-22</lastmod></url>
+  <url><loc>https://suzuki.dev/blog/CentOS7-knowledge-install/</loc><lastmod>2018-02-18</lastmod></url>
+  <url><loc>https://suzuki.dev/blog/ConoHa-subdomain/</loc><lastmod>2018-02-18</lastmod></url>
+  <url><loc>https://suzuki.dev/blog/LetsEncrypt-SSL/</loc><lastmod>2018-02-18</lastmod></url>
+  <url><loc>https://suzuki.dev/blog/GoogleHome-ConoHa/</loc><lastmod>2017-12-18</lastmod></url>
+  <url><loc>https://suzuki.dev/blog/event-network/</loc><lastmod>2017-12-15</lastmod></url>
+  <url><loc>https://suzuki.dev/blog/ConoHa-API/</loc><lastmod>2017-12-07</lastmod></url>
+</urlset>

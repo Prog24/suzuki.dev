@@ -1,0 +1,8 @@
+import{P as e,Y as t,c as n,d as r,f as i,ft as a,lt as o,m as s,n as c,r as l,s as u,t as d,z as f}from"./jsx-runtime-05VPtBRD.js";import{i as p,n as m}from"./ThemeModeProvider-DTGZY3y4.js";var h=a(o(),1),g=`UA-135441804-1`,_=e=>{window.gtag(`config`,g,{page_path:e})},v=d();function y({children:e}){return(0,v.jsxs)(`html`,{lang:`ja`,children:[(0,v.jsxs)(`head`,{children:[(0,v.jsx)(`meta`,{charSet:`utf-8`}),(0,v.jsx)(`meta`,{name:`viewport`,content:`initial-scale=1, width=device-width`}),(0,v.jsx)(`meta`,{name:`theme-color`,content:`#009688`}),(0,v.jsx)(`link`,{rel:`icon`,type:`image/png`,href:`/icon.png`}),(0,v.jsx)(`link`,{rel:`apple-touch-icon`,href:`/icon.png`}),(0,v.jsx)(`link`,{rel:`alternate`,type:`application/rss+xml`,title:`szk - Blog`,href:`/rss/feed.xml`}),(0,v.jsx)(`link`,{rel:`stylesheet`,href:`https://fonts.googleapis.com/css?family=Roboto:300,400,500,700&display=swap`}),(0,v.jsx)(`script`,{async:!0,src:`https://www.googletagmanager.com/gtag/js?id=${g}`}),(0,v.jsx)(`script`,{dangerouslySetInnerHTML:{__html:`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', '${g}', {
+              page_path: window.location.pathname,
+            });
+          `}}),(0,v.jsx)(i,{}),(0,v.jsx)(r,{})]}),(0,v.jsxs)(`body`,{children:[e,(0,v.jsx)(p,{}),(0,v.jsx)(s,{})]})]})}var b=()=>{let t=e(),n=t.pathname+t.search,r=(0,h.useRef)(n);(0,h.useEffect)(()=>{r.current!==n&&(r.current=n,_(n))},[n])},x=u(function(){return b(),(0,v.jsx)(m,{children:(0,v.jsx)(l,{})})}),S=n(function(){let e=f();if(t(e)&&e.status===404)return(0,v.jsx)(c,{to:`/`,replace:!0});throw e});export{S as ErrorBoundary,y as Layout,x as default};
