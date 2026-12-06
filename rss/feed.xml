@@ -2,7 +2,7 @@
 <rss version="2.0">
     <channel>
         <title>Suzuki@Prog24</title>
-        <link>https://suzuki.dev</link>
+        <link>https://suzuki.dev/</link>
         <description>Suzuki@Prog24</description>
         <lastBuildDate>Sat, 27 Jun 2020 10:00:00 GMT</lastBuildDate>
         <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
@@ -11,7 +11,7 @@
         <image>
             <title>Suzuki@Prog24</title>
             <url>https://suzuki.dev/icon.png</url>
-            <link>https://suzuki.dev</link>
+            <link>https://suzuki.dev/</link>
         </image>
         <copyright>All rights reserved Suzuki@Prog24</copyright>
         <item>
