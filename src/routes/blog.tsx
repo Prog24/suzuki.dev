@@ -2,10 +2,11 @@ import { Link } from "react-router"
 import BasePage from "src/components/BasePage"
 import { BreadcrumbLink, Breadcrumbs, List, ListItem, ListItemText, listItemButtonClass } from "src/components/ui"
 import { getAllPosts } from "src/lib/posts.server"
+import { buildMeta } from "src/lib/seo"
 import formatDate from "src/utils/formatDate"
 import type { Route } from "./+types/blog"
 
-export const meta = () => [{ title: "szk" }]
+export const meta = () => buildMeta({ title: "Blog", description: "szk (Prog24) のブログ記事一覧", path: "/blog/" })
 
 export function loader() {
   return {

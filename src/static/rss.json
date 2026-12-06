@@ -97,13 +97,13 @@
   },
   {
     "title": "文章の平均ベクトルを求める(英語)",
-    "url": "https://suzuki.dev/blog/spacy",
+    "url": "https://suzuki.dev/blog/spacy/",
     "date": "2020-06-27T10:00:00.000Z",
     "site": "Blog"
   },
   {
     "title": "pandasで特定の時間のデータのみ取得する",
-    "url": "https://suzuki.dev/blog/pandas-datetime",
+    "url": "https://suzuki.dev/blog/pandas-datetime/",
     "date": "2020-05-26T10:00:00.000Z",
     "site": "Blog"
   },
@@ -115,7 +115,7 @@
   },
   {
     "title": "OpenStreetMapのデータをMongoDBに入れる",
-    "url": "https://suzuki.dev/blog/OpenStreetMap-MongoDB",
+    "url": "https://suzuki.dev/blog/OpenStreetMap-MongoDB/",
     "date": "2020-05-11T10:00:00.000Z",
     "site": "Blog"
   },
@@ -133,67 +133,67 @@
   },
   {
     "title": "dockerのログを削除したい",
-    "url": "https://suzuki.dev/blog/delete-docker-log",
+    "url": "https://suzuki.dev/blog/delete-docker-log/",
     "date": "2019-07-02T10:00:00.000Z",
     "site": "Blog"
   },
   {
     "title": "春合宿 in あうる京北",
-    "url": "https://suzuki.dev/blog/spring-training-camp",
+    "url": "https://suzuki.dev/blog/spring-training-camp/",
     "date": "2019-03-26T10:00:00.000Z",
     "site": "Blog"
   },
   {
     "title": "ConoHaのリモートデスクトップ",
-    "url": "https://suzuki.dev/blog/ConoHa-Remote-Desktop",
+    "url": "https://suzuki.dev/blog/ConoHa-Remote-Desktop/",
     "date": "2018-12-13T10:00:00.000Z",
     "site": "Blog"
   },
   {
     "title": "git challenge#9 に参加してきた",
-    "url": "https://suzuki.dev/blog/gitchallenge",
+    "url": "https://suzuki.dev/blog/gitchallenge/",
     "date": "2018-09-20T10:00:00.000Z",
     "site": "Blog"
   },
   {
     "title": "1dayインターンに行ってきた",
-    "url": "https://suzuki.dev/blog/1day-intern",
+    "url": "https://suzuki.dev/blog/1day-intern/",
     "date": "2018-05-22T10:00:00.000Z",
     "site": "Blog"
   },
   {
     "title": "CentOS7にknowledgeインストール",
-    "url": "https://suzuki.dev/blog/CentOS7-knowledge-install",
+    "url": "https://suzuki.dev/blog/CentOS7-knowledge-install/",
     "date": "2018-02-18T10:00:00.000Z",
     "site": "Blog"
   },
   {
     "title": "ConoHaでサブドメインを使う",
-    "url": "https://suzuki.dev/blog/ConoHa-subdomain",
+    "url": "https://suzuki.dev/blog/ConoHa-subdomain/",
     "date": "2018-02-18T10:00:00.000Z",
     "site": "Blog"
   },
   {
     "title": "Let’s EncryptでSSL設定",
-    "url": "https://suzuki.dev/blog/LetsEncrypt-SSL",
+    "url": "https://suzuki.dev/blog/LetsEncrypt-SSL/",
     "date": "2018-02-18T10:00:00.000Z",
     "site": "Blog"
   },
   {
     "title": "Google HomeでConoHaの料金確認",
-    "url": "https://suzuki.dev/blog/GoogleHome-ConoHa",
+    "url": "https://suzuki.dev/blog/GoogleHome-ConoHa/",
     "date": "2017-12-18T10:00:00.000Z",
     "site": "Blog"
   },
   {
     "title": "イベント会場(海上)でネットワーク構築してきた",
-    "url": "https://suzuki.dev/blog/event-network",
+    "url": "https://suzuki.dev/blog/event-network/",
     "date": "2017-12-15T10:00:00.000Z",
     "site": "Blog"
   },
   {
     "title": "ConoHaのAPIに触れてみた",
-    "url": "https://suzuki.dev/blog/ConoHa-API",
+    "url": "https://suzuki.dev/blog/ConoHa-API/",
     "date": "2017-12-07T10:00:00.000Z",
     "site": "Blog"
   }
