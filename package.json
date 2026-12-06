@@ -5,6 +5,7 @@
     "dev": "next dev --webpack",
     "build": "next build --webpack",
     "start": "next start",
+    "typecheck": "tsc --noEmit",
     "format:check": "biome format src",
     "format:write": "biome format src --write",
     "prepare": "husky"
