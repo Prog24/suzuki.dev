@@ -26,8 +26,7 @@ const EXTERNAL_FEEDS: Record<string, string> = {
   note: "https://note.com/Prog24/rss",
 }
 
-const byDateDesc = (a: { date: string }, b: { date: string }) =>
-  new Date(b.date).getTime() - new Date(a.date).getTime()
+const byDateDesc = (a: { date: string }, b: { date: string }) => new Date(b.date).getTime() - new Date(a.date).getTime()
 
 const toIsoString = (value: unknown, file: string) => {
   const date = new Date(value as string)
