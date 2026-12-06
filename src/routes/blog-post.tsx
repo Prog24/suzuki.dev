@@ -1,14 +1,12 @@
 import ReactMarkdown, { type Components } from "react-markdown"
 import { data } from "react-router"
 import {
-  FacebookIcon,
+  FacebookLegacyIcon,
   FacebookShareButton,
-  HatenaIcon,
+  HatenaLegacyIcon,
   HatenaShareButton,
-  PocketIcon,
-  PocketShareButton,
-  TwitterIcon,
-  TwitterShareButton,
+  XLegacyIcon,
+  XShareButton,
 } from "react-share"
 import BasePage from "src/components/BasePage"
 import CodeBlock from "src/components/CodeBlock"
@@ -81,18 +79,15 @@ export default function BlogPost({ loaderData }: Route.ComponentProps) {
       <div className="m-4" />
       <ReactMarkdown components={components}>{markdownBody}</ReactMarkdown>
       <h6 className="m-0 text-[1rem] leading-[1.75] font-normal text-fg">SNSでシェア</h6>
-      <TwitterShareButton url={shareUrl} title={frontmatter.title} via={"Prog24_jp のブログ"}>
-        <TwitterIcon size={36} round />
-      </TwitterShareButton>
+      <XShareButton url={shareUrl} text={frontmatter.title} via={"Prog24_jp のブログ"}>
+        <XLegacyIcon size={36} round />
+      </XShareButton>
       <FacebookShareButton url={shareUrl}>
-        <FacebookIcon size={36} round />
+        <FacebookLegacyIcon size={36} round />
       </FacebookShareButton>
-      <HatenaShareButton url={shareUrl} title={frontmatter.title}>
-        <HatenaIcon size={36} round />
+      <HatenaShareButton url={shareUrl} shareTitle={frontmatter.title}>
+        <HatenaLegacyIcon size={36} round />
       </HatenaShareButton>
-      <PocketShareButton url={shareUrl} title={frontmatter.title}>
-        <PocketIcon size={36} round />
-      </PocketShareButton>
     </BasePage>
   )
 }
