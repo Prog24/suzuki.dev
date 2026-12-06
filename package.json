@@ -8,6 +8,7 @@
     "build": "pnpm generate:feeds && react-router build",
     "start": "vite preview",
     "typecheck": "react-router typegen && tsc --noEmit",
+    "check": "biome check src",
     "format:check": "biome format src",
     "format:write": "biome format src --write",
     "prepare": "husky"

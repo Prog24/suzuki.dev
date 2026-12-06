@@ -1,29 +1,39 @@
 name: Deploy to GitHub Pages
 on:
+  # main にマージされたら公開する
+  push:
+    branches:
+      - main
+  # Zenn / note の新着はビルド時に取り込むので、毎日 6:00 (JST) にも作り直す
+  schedule:
+    - cron: "0 21 * * *"
   workflow_dispatch:
 
+permissions:
+  contents: read
+
+# デプロイが重なったときは順番に実行する (途中で止めると gh-pages が中途半端になりうる)
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
 jobs:
-  build-deploy:
+  check:
+    uses: ./.github/workflows/ci.yml
+
+  deploy:
+    needs: check
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      # gh-pages ブランチへ push するため
+      contents: write
     steps:
-      - uses: actions/checkout@v7
-      - name: Setup pnpm
-        uses: pnpm/action-setup@v6
+      - name: download site
+        uses: actions/download-artifact@v8
         with:
-          version: 12
-          run_install: false
-      - name: Use Node.js
-        uses: actions/setup-node@v7
-        with:
-          node-version-file: .tool-versions
-          cache: pnpm
-          cache-dependency-path: 'pnpm-lock.yaml'
-      - name: install
-        run: |
-          pnpm install
-      - name: build & export
-        run: |
-          pnpm build
+          name: site
+          path: build/client
       - name: deploy
         uses: peaceiris/actions-gh-pages@v4
         with:
