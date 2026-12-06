@@ -13,7 +13,7 @@ tags:
 description: "git challenge#9 に参加してきた"
 ---
 
-![git challenge](/media/git-challenge/git-challenge.jpeg)
+![git challenge](/media/git-challenge/git-challenge.webp)
 
 2018/09/08に開催された株式会社ミクシィが開催したgit challenge#9に参加してきた。
 ## 知ったきっかけ
