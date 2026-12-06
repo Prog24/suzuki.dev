@@ -1,20 +1,20 @@
 name: CI
 on:
   pull_request:
-  push:
-    branches:
-      - main
+  # デプロイ前のチェックとして deploy.yml から呼ぶ
+  workflow_call:
 
 permissions:
   contents: read
 
-concurrency:
-  group: ci-${{ github.ref }}
-  cancel-in-progress: true
-
 jobs:
   check:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+    # PR では新しい push が来たら古い実行を止める。main (デプロイ) では止めない
+    concurrency:
+      group: ci-${{ github.ref }}
+      cancel-in-progress: ${{ github.event_name == 'pull_request' }}
     steps:
       - uses: actions/checkout@v7
       - name: Setup pnpm
@@ -27,12 +27,21 @@ jobs:
         with:
           node-version-file: .tool-versions
           cache: pnpm
-          cache-dependency-path: 'pnpm-lock.yaml'
+          cache-dependency-path: pnpm-lock.yaml
       - name: install
         run: pnpm install --frozen-lockfile
-      - name: format check
-        run: pnpm format:check
+      - name: lint & format check
+        run: pnpm check
       - name: typecheck
         run: pnpm typecheck
       - name: build
         run: pnpm build
+      # デプロイではこの成果物をそのまま配置する (ビルドを2回しない)
+      - name: upload site
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-artifact@v7
+        with:
+          name: site
+          path: build/client
+          if-no-files-found: error
+          retention-days: 1
