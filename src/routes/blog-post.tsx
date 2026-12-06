@@ -8,8 +8,10 @@ import { absoluteUrl, buildMeta, SITE_NAME } from "src/lib/seo"
 import formatDate from "src/utils/formatDate"
 import type { Route } from "./+types/blog-post"
 
-export async function loader({ params }: Route.LoaderArgs) {
-  const post = getPost(params.slug)
+export async function loader({ request }: Route.LoaderArgs) {
+  // ルートは記事ごとに作っている (src/routes.ts) ので、slug はURLの /blog/<slug>/ から取る
+  const slug = new URL(request.url).pathname.split("/").filter(Boolean)[1] ?? ""
+  const post = getPost(slug)
   if (!post) {
     throw data(null, { status: 404 })
   }

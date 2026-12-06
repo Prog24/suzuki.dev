@@ -1,29 +1,19 @@
-import matter from "gray-matter"
+import path from "node:path"
 import type { Element, ElementContent, Nodes, Root } from "hast"
 import { toHtml } from "hast-util-to-html"
 import remarkParse from "remark-parse"
 import remarkRehype from "remark-rehype"
 import { codeToHast } from "shiki"
 import { unified } from "unified"
+import { parsePost, selectPublishedPosts } from "./frontmatter.ts"
 
-export type PostFrontmatter = {
-  title: string
-  date: string
-  slug: string
-  category: string
-  tags: string[]
-  description?: string
-}
-
+// import.meta.glob で読むと、開発中に記事を書き換えたとき Vite が再読み込みしてくれる
 const files = import.meta.glob<string>("../data/*.md", { query: "?raw", import: "default", eager: true })
 
-const posts = Object.values(files).map((raw) => {
-  const { data, content } = matter(raw)
-  return { frontmatter: data as PostFrontmatter, content }
-})
+// 下書きを除いた公開記事 (新しい順)
+const posts = selectPublishedPosts(Object.entries(files).map(([file, raw]) => parsePost(raw, path.basename(file))))
 
-export const getAllPosts = () =>
-  posts.map((post) => post.frontmatter).sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
+export const getAllPosts = () => posts.map((post) => post.frontmatter)
 
 export const getPost = (slug: string) => posts.find((post) => post.frontmatter.slug === slug)
 
