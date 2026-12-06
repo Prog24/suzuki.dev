@@ -3,7 +3,8 @@
   "private": true,
   "scripts": {
     "dev": "next dev --webpack",
-    "build": "next build --webpack",
+    "generate:feeds": "node --env-file=.env.production src/scripts/generate-feeds.mts",
+    "build": "pnpm generate:feeds && next build --webpack",
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "format:check": "biome format src",
