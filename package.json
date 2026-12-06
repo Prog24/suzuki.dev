@@ -1,44 +1,46 @@
 {
   "name": "new-hp",
   "private": true,
+  "type": "module",
   "scripts": {
-    "dev": "next dev --webpack",
+    "dev": "react-router dev",
     "generate:feeds": "node --env-file=.env.production src/scripts/generate-feeds.mts",
-    "build": "pnpm generate:feeds && next build --webpack",
-    "start": "next start",
-    "typecheck": "tsc --noEmit",
+    "build": "pnpm generate:feeds && react-router build",
+    "start": "vite preview",
+    "typecheck": "react-router typegen && tsc --noEmit",
     "format:check": "biome format src",
     "format:write": "biome format src --write",
     "prepare": "husky"
   },
   "dependencies": {
-    "@emotion/cache": "11.14.0",
-    "@emotion/react": "11.14.0",
-    "@emotion/server": "11.11.0",
-    "@emotion/styled": "11.14.1",
-    "@mui/icons-material": "7.3.10",
-    "@mui/material": "7.3.10",
+    "@react-router/node": "8.5.3",
     "gray-matter": "4.0.3",
-    "next": "16.2.3",
-    "raw-loader": "4.0.2",
+    "isbot": "5.2.5",
     "react": "19.2.5",
     "react-dom": "19.2.5",
     "react-markdown": "10.1.0",
+    "react-router": "8.5.3",
     "react-share": "5.3.0",
     "react-twitter-widgets": "1.11.0",
-    "shiki": "^4.0.0"
+    "remark-parse": "11.0.0",
+    "shiki": "^4.0.0",
+    "unified": "11.0.5"
   },
   "devDependencies": {
-    "@babel/core": "7.29.0",
     "@biomejs/biome": "2.4.12",
+    "@react-router/dev": "8.5.3",
+    "@tailwindcss/vite": "4.3.5",
+    "@types/mdast": "4.0.4",
     "@types/node": "24.12.2",
     "@types/react": "19.2.14",
-    "@types/webpack-env": "1.18.8",
+    "@types/react-dom": "19.3.0",
     "feed": "5.2.0",
     "husky": "9.1.7",
     "marked": "18.0.0",
     "rss-parser": "3.13.0",
-    "typescript": "6.0.2"
+    "tailwindcss": "4.3.5",
+    "typescript": "6.0.2",
+    "vite": "8.4.1"
   },
   "alias": {
     "src": "./src"

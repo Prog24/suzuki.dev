@@ -1,0 +1,102 @@
+/*
+ * preflight は読み込まない。記事本文 (Markdown) の見出しやリストはブラウザ既定のスタイルで表示しているため。
+ * 代わりに、移行前の MUI CssBaseline と同じ内容を base レイヤーに置いている。
+ */
+@layer theme, base, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+@source not "./data";
+
+@theme {
+  --font-sans: "Roboto", "Helvetica", "Arial", sans-serif;
+  --spacing: 4px;
+
+  --breakpoint-*: initial;
+  --breakpoint-sm: 600px;
+  --breakpoint-md: 900px;
+
+  --color-primary: #009688;
+
+  --shadow-paper:
+    0px 2px 1px -1px rgba(0, 0, 0, 0.2), 0px 1px 1px 0px rgba(0, 0, 0, 0.14), 0px 1px 3px 0px rgba(0, 0, 0, 0.12);
+}
+
+/* ライト/ダークで切り替わる色。値は [data-theme] 側で定義する */
+@theme inline {
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-paper: var(--paper);
+  --color-page: var(--page);
+  --color-divider: var(--divider);
+  --color-hover: var(--hover);
+  --color-focus: var(--focus);
+  --color-chip: var(--chip);
+  --color-primary-hover: var(--primary-hover);
+  --color-copy: var(--copy);
+  --color-copy-fg: var(--copy-fg);
+  --color-copy-hover: var(--copy-hover);
+}
+
+[data-theme="light"] {
+  --fg: rgba(0, 0, 0, 0.87);
+  --fg-muted: rgba(0, 0, 0, 0.6);
+  --paper: #fff;
+  --paper-overlay: none;
+  --page: #eceff1;
+  --divider: rgba(0, 0, 0, 0.12);
+  --hover: rgba(0, 0, 0, 0.04);
+  --focus: rgba(0, 0, 0, 0.12);
+  --chip: rgba(0, 0, 0, 0.08);
+  --primary-hover: rgba(0, 150, 136, 0.04);
+  --copy: rgba(0, 0, 0, 0.1);
+  --copy-fg: #000;
+  --copy-hover: rgba(0, 0, 0, 0.2);
+}
+
+[data-theme="dark"] {
+  --fg: #fff;
+  --fg-muted: rgba(255, 255, 255, 0.6);
+  --paper: #484954;
+  --paper-overlay: linear-gradient(rgba(255, 255, 255, 0.051), rgba(255, 255, 255, 0.051));
+  --page: #323336;
+  --divider: rgba(255, 255, 255, 0.12);
+  --hover: rgba(255, 255, 255, 0.08);
+  --focus: rgba(255, 255, 255, 0.12);
+  --chip: rgba(255, 255, 255, 0.16);
+  --primary-hover: rgba(0, 150, 136, 0.08);
+  --copy: rgba(255, 255, 255, 0.1);
+  --copy-fg: #fff;
+  --copy-hover: rgba(255, 255, 255, 0.2);
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    box-sizing: border-box;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: inherit;
+  }
+
+  strong,
+  b {
+    font-weight: 700;
+  }
+
+  body {
+    margin: 0;
+    color: rgba(0, 0, 0, 0.87);
+    font-family: var(--font-sans);
+    font-weight: 400;
+    font-size: 1rem;
+    line-height: 1.5;
+    letter-spacing: 0.00938em;
+    background-color: #fff;
+  }
+}
