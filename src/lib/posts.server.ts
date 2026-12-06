@@ -1,9 +1,10 @@
 import matter from "gray-matter"
-import type { Nodes } from "mdast"
+import type { Element, ElementContent, Nodes, Root } from "hast"
+import { toHtml } from "hast-util-to-html"
 import remarkParse from "remark-parse"
-import { codeToHtml } from "shiki"
+import remarkRehype from "remark-rehype"
+import { codeToHast } from "shiki"
 import { unified } from "unified"
-import { highlightKey, languageOf } from "./highlightKey"
 
 export type PostFrontmatter = {
   title: string
@@ -26,33 +27,90 @@ export const getAllPosts = () =>
 
 export const getPost = (slug: string) => posts.find((post) => post.frontmatter.slug === slug)
 
-const escapeHtml = (value: string) => value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+// 記事中の生HTMLは使わない (remark-rehype の既定どおり捨てる)
+const processor = unified().use(remarkParse).use(remarkRehype)
 
-const collectCodeBlocks = (node: Nodes, found: { lang: string; code: string }[] = []) => {
-  if (node.type === "code") {
-    const lang = languageOf(node.lang ? `language-${node.lang}` : undefined)
-    if (lang && lang !== "twitter") {
-      found.push({ lang, code: node.value })
-    }
-  } else if ("children" in node) {
-    for (const child of node.children) {
-      collectCodeBlocks(child, found)
-    }
+const textOf = (node: Nodes): string => {
+  if (node.type === "text") {
+    return node.value
   }
-  return found
+  return "children" in node ? node.children.map(textOf).join("") : ""
 }
 
-// 記事中のコードブロックをビルド時にハイライトし、highlightKey で引けるHTMLの表を返す
-export const highlightCodeBlocks = async (markdown: string) => {
-  const blocks = collectCodeBlocks(unified().use(remarkParse).parse(markdown))
-  const highlighted: Record<string, string> = {}
+// ```lang で書かれたコードブロックの言語名。react-markdown と同じく code 要素の language-xxx クラスから取る
+const languageOf = (code: Element) => {
+  const className = code.properties.className
+  const found = Array.isArray(className) ? className.find((name) => String(name).startsWith("language-")) : undefined
+  return found ? String(found).slice("language-".length) : undefined
+}
+
+// <pre><code class="language-xxx"> を置き換える。言語なしのコードブロックはそのまま残す
+const renderCodeBlock = async (pre: Element): Promise<Element | undefined> => {
+  const code = pre.children[0]
+  if (code?.type !== "element" || code.tagName !== "code") {
+    return undefined
+  }
+  const lang = languageOf(code)
+  if (!lang) {
+    return undefined
+  }
+  // 末尾の改行は remark-rehype が付けるものなので落とす
+  const value = textOf(code).replace(/\n$/, "")
+
+  if (lang === "twitter") {
+    // 埋め込みツイートは表示時に ArticleBody が描画する
+    return { type: "element", tagName: "div", properties: { dataTweetId: value.trim() }, children: [] }
+  }
+
+  const highlighted = await codeToHast(value, { lang, theme: "github-dark" })
+    .then((root) => root.children.filter((child): child is ElementContent => child.type !== "doctype"))
+    // shiki が対応していない言語はハイライトなしで表示する
+    .catch(() => [pre])
+  // コピーボタンは表示時に ArticleBody が data-code-block の中へ差し込む
+  return {
+    type: "element",
+    tagName: "div",
+    // 長い行はページごと横に伸ばさず、コードブロックの中で横スクロールさせる
+    properties: { className: ["relative", "my-[1em]", "[&_pre]:m-0", "[&_pre]:overflow-x-auto"], dataCodeBlock: true },
+    children: highlighted,
+  }
+}
+
+const decorate = (element: Element) => {
+  if (element.tagName === "img") {
+    element.properties = { alt: "", ...element.properties, loading: "lazy", decoding: "async", style: "width:100%" }
+  } else if (element.tagName === "a") {
+    element.properties = {
+      className: ["cursor-pointer", "text-primary", "underline"],
+      target: "_blank",
+      rel: ["noopener", "noreferrer"],
+      ...element.properties,
+    }
+  }
+}
+
+const transform = async (parent: Root | Element) => {
   await Promise.all(
-    blocks.map(async ({ lang, code }) => {
-      highlighted[highlightKey(lang, code)] = await codeToHtml(code, { lang, theme: "github-dark" }).catch(
-        // shiki が対応していない言語はハイライトなしで表示する
-        () => `<pre><code>${escapeHtml(code)}</code></pre>`,
-      )
+    parent.children.map(async (child, index) => {
+      if (child.type !== "element") {
+        return
+      }
+      if (child.tagName === "pre") {
+        const replaced = await renderCodeBlock(child)
+        if (replaced) {
+          parent.children[index] = replaced
+          return
+        }
+      }
+      decorate(child)
+      await transform(child)
     }),
   )
-  return highlighted
+}
+
+// 記事の Markdown をビルド時にHTMLへ変換する (コードブロックのハイライトも済ませる)
+export const renderMarkdown = async (markdown: string) => {
+  const tree = await processor.run(processor.parse(markdown))
+  await transform(tree)
+  return toHtml(tree)
 }

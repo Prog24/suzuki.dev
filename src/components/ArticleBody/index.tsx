@@ -1,8 +1,8 @@
-import { type ReactNode, useContext, useEffect, useRef, useState } from "react"
+import { useContext, useEffect, useRef, useState } from "react"
+import { createPortal } from "react-dom"
 import { Tweet } from "react-twitter-widgets"
 import { CheckIcon, ContentCopyIcon } from "src/components/icons"
 import { Tooltip } from "src/components/ui"
-import { highlightKey, languageOf } from "src/lib/highlightKey"
 import { ThemeModeContext } from "src/providers/ThemeModeProvider"
 
 const copyToClipboard = async (text: string) => {
@@ -63,43 +63,46 @@ const CopyButton = ({ code }: { code: string }) => {
   )
 }
 
-type CodeBlockProps = {
-  className?: string
-  children?: ReactNode
-  // ビルド時にハイライト済みのHTML (highlightKey で引く)
-  highlighted: Record<string, string>
+type Islands = {
+  codeBlocks: HTMLElement[]
+  tweets: HTMLElement[]
 }
 
-const CodeBlock = ({ className, children, highlighted }: CodeBlockProps) => {
+// ビルド時にHTMLへ変換した記事本文 (src/lib/posts.server.ts の renderMarkdown) を表示する。
+// 操作が必要な部分 (コピーボタン・埋め込みツイート) だけ、表示後に該当箇所へ React で描画する
+const ArticleBody = ({ html }: { html: string }) => {
   const { mode } = useContext(ThemeModeContext)
-  const lang = languageOf(className)
-  // 末尾の改行は react-markdown が付けるものなので落とす
-  const code = String(children).replace(/\n$/, "")
+  const ref = useRef<HTMLDivElement>(null)
+  const [islands, setIslands] = useState<Islands>({ codeBlocks: [], tweets: [] })
 
-  if (!lang) {
-    return <code className={className}>{children}</code>
-  }
-
-  if (lang === "twitter") {
-    return <Tweet tweetId={code} options={mode === "dark" ? { theme: "dark" } : {}} />
-  }
-
-  const html = highlighted[highlightKey(lang, code)]
-  if (!html) {
-    return (
-      <pre>
-        <code>{code}</code>
-      </pre>
-    )
-  }
+  // html が変わったときは親が key で作り直すので、マウント時に一度だけ探せばよい
+  useEffect(() => {
+    const root = ref.current
+    if (!root) {
+      return
+    }
+    setIslands({
+      codeBlocks: Array.from(root.querySelectorAll<HTMLElement>("[data-code-block]")),
+      tweets: Array.from(root.querySelectorAll<HTMLElement>("[data-tweet-id]")),
+    })
+  }, [])
 
   return (
-    <div className="relative [&_pre]:m-0">
-      <CopyButton code={code} />
-      {/* biome-ignore lint/security/noDangerouslySetInnerHtml: ビルド時に shiki が生成したHTML */}
-      <div dangerouslySetInnerHTML={{ __html: html }} />
-    </div>
+    <>
+      {/* biome-ignore lint/security/noDangerouslySetInnerHtml: ビルド時に記事の Markdown から生成したHTML */}
+      <div ref={ref} dangerouslySetInnerHTML={{ __html: html }} />
+      {islands.codeBlocks.map((element, index) =>
+        createPortal(<CopyButton code={element.querySelector("pre")?.textContent ?? ""} />, element, `code-${index}`),
+      )}
+      {islands.tweets.map((element, index) =>
+        createPortal(
+          <Tweet tweetId={element.dataset.tweetId ?? ""} options={mode === "dark" ? { theme: "dark" } : {}} />,
+          element,
+          `tweet-${index}`,
+        ),
+      )}
+    </>
   )
 }
 
-export default CodeBlock
+export default ArticleBody

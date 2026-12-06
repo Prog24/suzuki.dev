@@ -1,17 +1,9 @@
-import ReactMarkdown, { type Components } from "react-markdown"
 import { data } from "react-router"
-import {
-  FacebookLegacyIcon,
-  FacebookShareButton,
-  HatenaLegacyIcon,
-  HatenaShareButton,
-  XLegacyIcon,
-  XShareButton,
-} from "react-share"
+import ArticleBody from "src/components/ArticleBody"
 import BasePage from "src/components/BasePage"
-import CodeBlock from "src/components/CodeBlock"
+import ShareButtons from "src/components/ShareButtons"
 import { BreadcrumbLink, Breadcrumbs, Chip } from "src/components/ui"
-import { getPost, highlightCodeBlocks } from "src/lib/posts.server"
+import { getPost, renderMarkdown } from "src/lib/posts.server"
 import { absoluteUrl, buildMeta, SITE_NAME } from "src/lib/seo"
 import formatDate from "src/utils/formatDate"
 import type { Route } from "./+types/blog-post"
@@ -23,8 +15,7 @@ export async function loader({ params }: Route.LoaderArgs) {
   }
   return {
     frontmatter: post.frontmatter,
-    markdownBody: post.content,
-    highlighted: await highlightCodeBlocks(post.content),
+    html: await renderMarkdown(post.content),
   }
 }
 
@@ -47,22 +38,7 @@ export function meta({ loaderData }: Route.MetaArgs) {
 }
 
 export default function BlogPost({ loaderData }: Route.ComponentProps) {
-  const { frontmatter, markdownBody, highlighted } = loaderData
-  const shareUrl = absoluteUrl(`/blog/${frontmatter.slug}/`)
-
-  const components: Components = {
-    code: ({ className, children }) => (
-      <CodeBlock className={className} highlighted={highlighted}>
-        {children}
-      </CodeBlock>
-    ),
-    img: ({ node: _node, ...props }) => (
-      <img alt="" loading="lazy" decoding="async" {...props} style={{ width: "100%" }} />
-    ),
-    a: ({ node: _node, ...props }) => (
-      <a className="cursor-pointer text-primary underline" target="_blank" rel="noopener noreferrer" {...props} />
-    ),
-  }
+  const { frontmatter, html } = loaderData
 
   return (
     <BasePage>
@@ -80,17 +56,10 @@ export default function BlogPost({ loaderData }: Route.ComponentProps) {
         <Chip label={tag} key={tag} />
       ))}
       <div className="m-4" />
-      <ReactMarkdown components={components}>{markdownBody}</ReactMarkdown>
+      {/* 記事を移ったときにコピーボタン等を差し込み直すよう、記事ごとに作り直す */}
+      <ArticleBody key={frontmatter.slug} html={html} />
       <h6 className="m-0 text-[1rem] leading-[1.75] font-normal text-fg">SNSでシェア</h6>
-      <XShareButton url={shareUrl} text={frontmatter.title} via={"Prog24_jp のブログ"}>
-        <XLegacyIcon size={36} round />
-      </XShareButton>
-      <FacebookShareButton url={shareUrl}>
-        <FacebookLegacyIcon size={36} round />
-      </FacebookShareButton>
-      <HatenaShareButton url={shareUrl} shareTitle={frontmatter.title}>
-        <HatenaLegacyIcon size={36} round />
-      </HatenaShareButton>
+      <ShareButtons url={absoluteUrl(`/blog/${frontmatter.slug}/`)} title={frontmatter.title} />
     </BasePage>
   )
 }
