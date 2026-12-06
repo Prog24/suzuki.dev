@@ -1,15 +1,6 @@
 import { type ReactNode, useEffect, useRef } from "react"
-import {
-  isRouteErrorResponse,
-  Links,
-  Meta,
-  Navigate,
-  Outlet,
-  Scripts,
-  ScrollRestoration,
-  useLocation,
-  useRouteError,
-} from "react-router"
+import { Links, Meta, Outlet, Scripts, ScrollRestoration, useLocation } from "react-router"
+import { RouteErrorPage } from "src/components/ErrorPage"
 import { GA_TRACKING_ID, pageview } from "src/lib/gtag"
 import { ThemeModeProvider } from "src/providers/ThemeModeProvider"
 import "./app.css"
@@ -74,10 +65,10 @@ export default function App() {
 }
 
 export function ErrorBoundary() {
-  const error = useRouteError()
-  // 存在しないURLはトップへ戻す (本番では public/404.html が同じ役割を持つ)
-  if (isRouteErrorResponse(error) && error.status === 404) {
-    return <Navigate to="/" replace />
-  }
-  throw error
+  // App を通らないので、配色を切り替える ThemeModeProvider はここで包む
+  return (
+    <ThemeModeProvider>
+      <RouteErrorPage />
+    </ThemeModeProvider>
+  )
 }

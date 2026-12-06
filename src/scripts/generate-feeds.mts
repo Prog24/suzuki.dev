@@ -2,12 +2,12 @@
 //   - src/static/rss.json  : トップページの記事一覧 (Blog + Zenn + note)
 //   - public/rss/feed.xml  : このサイトのブログ記事のRSSフィード
 //   - public/sitemap.xml   : 検索エンジン向けのURL一覧
-// next build がこれらを取り込むので、必ずビルドより前に実行すること (package.json の build を参照)
-import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs"
+// react-router build がこれらを取り込むので、必ずビルドより前に実行すること (package.json の build を参照)
+import { mkdirSync, writeFileSync } from "node:fs"
 import path from "node:path"
 import { Feed } from "feed"
-import matter from "gray-matter"
 import Parser from "rss-parser"
+import { loadPublishedPosts } from "../lib/frontmatter.ts"
 
 type PostItem = {
   title: string
@@ -17,7 +17,6 @@ type PostItem = {
 }
 
 const BASE_URL = (process.env.BASE_URL ?? "https://suzuki.dev").replace(/\/$/, "")
-const DATA_DIR = path.resolve("src/data")
 const RSS_JSON_PATH = path.resolve("src/static/rss.json")
 const FEED_XML_PATH = path.resolve("public/rss/feed.xml")
 const SITEMAP_XML_PATH = path.resolve("public/sitemap.xml")
@@ -30,34 +29,17 @@ const EXTERNAL_FEEDS: Record<string, string> = {
 
 const byDateDesc = (a: { date: string }, b: { date: string }) => new Date(b.date).getTime() - new Date(a.date).getTime()
 
-const toIsoString = (value: unknown, file: string) => {
-  const date = new Date(value as string)
-  if (Number.isNaN(date.getTime())) {
-    throw new Error(`${file}: frontmatter の date が不正です`)
-  }
-  return date.toISOString()
-}
-
-const loadBlogPosts = () => {
-  return readdirSync(DATA_DIR)
-    .filter((file) => file.endsWith(".md"))
-    .map((file) => {
-      const { data } = matter(readFileSync(path.join(DATA_DIR, file), "utf8"))
-      if (!data.slug || !data.title) {
-        throw new Error(`${file}: frontmatter に slug / title がありません`)
-      }
-      return {
-        title: String(data.title),
-        description: data.description ? String(data.description) : undefined,
-        // 公開URLは末尾スラッシュ付き。スラッシュなしだと GitHub Pages がリダイレクトする
-        url: `${BASE_URL}/blog/${data.slug}/`,
-        // RSSリーダーが既読を判定するIDなので、以前から配信している末尾スラッシュなしのまま変えない
-        guid: `${BASE_URL}/blog/${data.slug}`,
-        date: toIsoString(data.date, file),
-      }
-    })
-    .sort(byDateDesc)
-}
+// frontmatter の検証は src/lib/frontmatter.ts に任せ、ここではフィード用の形にするだけ
+const loadBlogPosts = () =>
+  loadPublishedPosts().map(({ frontmatter: { title, description, slug, date } }) => ({
+    title,
+    description,
+    // 公開URLは末尾スラッシュ付き。スラッシュなしだと GitHub Pages がリダイレクトする
+    url: `${BASE_URL}/blog/${slug}/`,
+    // RSSリーダーが既読を判定するIDなので、以前から配信している末尾スラッシュなしのまま変えない
+    guid: `${BASE_URL}/blog/${slug}`,
+    date,
+  }))
 
 const fetchExternalFeed = async (site: string, rssUrl: string): Promise<PostItem[]> => {
   const response = await fetch(rssUrl, { signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) })

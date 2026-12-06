@@ -25,6 +25,6 @@ pnpm build
 
 - `src/routes.ts` : ルート定義
 - `src/routes/` : 各ページ
-- `src/data/` : ブログ記事 (Markdown)
+- `src/data/` : ブログ記事 (Markdown)。frontmatter の項目と検証は `src/lib/frontmatter.ts` にまとめている (`draft: true` の記事は公開しない)
 - `src/app.css` : Tailwind の設定とライト/ダークの配色
-- `react-router.config.ts` : プリレンダー対象のURL一覧
+- `react-router.config.ts` : プリレンダー対象のURL一覧。`/404` を書き出して GitHub Pages 用の `404.html` にする
