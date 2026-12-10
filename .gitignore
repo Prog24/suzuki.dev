@@ -27,3 +27,6 @@ npm-debug.log*
 
 # react-router
 /.react-router/
+
+# e2e (テストの実行結果)
+/.e2e/
