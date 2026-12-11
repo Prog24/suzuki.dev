@@ -14,26 +14,26 @@
     "prepare": "husky"
   },
   "dependencies": {
-    "@react-router/node": "8.5.3",
+    "@react-router/node": "8.5.4",
     "gray-matter": "4.0.3",
     "hast-util-to-html": "9.0.7",
     "isbot": "5.2.5",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "react-router": "8.5.3",
+    "react-router": "8.5.4",
     "react-twitter-widgets": "1.11.0",
     "remark-parse": "11.0.0",
     "remark-rehype": "11.1.2",
-    "shiki": "4.6.0",
+    "shiki": "4.6.1",
     "unified": "11.0.5"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.10",
-    "@react-router/dev": "8.5.3",
+    "@react-router/dev": "8.5.4",
     "@tailwindcss/vite": "4.3.5",
     "@types/hast": "3.0.5",
     "@types/mdast": "4.0.4",
-    "@types/node": "26.6.11",
+    "@types/node": "26.6.12",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
     "feed": "6.0.0",
@@ -41,6 +41,6 @@
     "rss-parser": "3.13.0",
     "tailwindcss": "4.3.5",
     "typescript": "7.0.2",
-    "vite": "8.4.1"
+    "vite": "8.4.2"
   }
 }
