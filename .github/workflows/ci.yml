@@ -36,6 +36,30 @@ jobs:
         run: pnpm typecheck
       - name: build
         run: pnpm build
+      # e2e (https://e2e.com) で、ビルドした build/client をブラウザから確かめる
+      - name: cache browsers
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('pnpm-lock.yaml') }}
+      - name: install browsers
+        run: pnpm exec e2e-web install chromium --with-deps
+      - name: e2e
+        run: pnpm test:e2e --reporter list,junit
+      - name: upload e2e report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: e2e-report
+          path: |
+            .e2e/report.json
+            .e2e/junit.xml
+            .e2e/results
+            .e2e/logs
+          # .e2e は隠しディレクトリなので、明示しないとアップロードされない
+          include-hidden-files: true
+          if-no-files-found: warn
+          retention-days: 7
       # デプロイではこの成果物をそのまま配置する (ビルドを2回しない)
       - name: upload site
         if: github.event_name != 'pull_request'

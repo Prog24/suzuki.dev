@@ -42,10 +42,26 @@ pnpm check      # Biome の lint・フォーマット・import 順のチェッ�
 pnpm typecheck
 ```
 
+## e2e テスト
+
+[e2e](https://e2e.com) で、ビルドした `build/client` を実際のブラウザ (Chromium) から確かめる。AI ステップは使っていないので、モデルやAPIキーは要らない。
+
+```bash
+pnpm build
+pnpm test:e2e            # 全テスト。初回はブラウザをダウンロードする
+pnpm test:e2e --headed   # ブラウザを表示して実行
+pnpm test:e2e tests/blog.e2e.ts
+```
+
+- テストは `tests/*.e2e.ts`、設定は `e2e.config.ts`。実行結果 (失敗時のトレース等) は `.e2e/` に出る
+- 配信には `tests/support/static-server.mjs` を使う。GitHub Pages と同じく、存在しないURLに `404.html` を HTTP 404 で返す
+- CI (`ci.yml`) でもビルドの後に実行するので、失敗するとデプロイされない
+
 ## 構成
 
 - `src/routes.ts` : ルート定義
 - `src/routes/` : 各ページ
 - `src/data/` : ブログ記事 (Markdown)。frontmatter の項目と検証は `src/lib/frontmatter.ts` にまとめている (`draft: true` の記事は公開しない)
 - `src/app.css` : Tailwind の設定とライト/ダークの配色
+- `tests/` : e2e テスト
 - `react-router.config.ts` : プリレンダー対象のURL一覧。`/404` を書き出して GitHub Pages 用の `404.html` にする
