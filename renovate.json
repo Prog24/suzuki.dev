@@ -6,6 +6,8 @@
   "labels": ["renovate"],
   "timezone": "Asia/Tokyo",
   "schedule": ["every weekend"],
+  "minimumReleaseAge": "1 day",
+  "internalChecksFilter": "strict",
   "packageRules": [
     {
       "matchUpdateTypes": ["patch", "minor"],
