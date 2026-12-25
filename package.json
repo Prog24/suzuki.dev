@@ -24,11 +24,11 @@
     "react-twitter-widgets": "1.11.0",
     "remark-parse": "11.0.0",
     "remark-rehype": "11.1.2",
-    "shiki": "4.6.1",
+    "shiki": "4.8.2",
     "unified": "11.0.5"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.11",
+    "@biomejs/biome": "2.6.12",
     "@react-router/dev": "8.5.5",
     "@tailwindcss/vite": "4.3.5",
     "@types/hast": "3.0.5",
@@ -41,6 +41,6 @@
     "rss-parser": "3.13.0",
     "tailwindcss": "4.3.5",
     "typescript": "7.1.2",
-    "vite": "8.4.4"
+    "vite": "8.4.5"
   }
 }
