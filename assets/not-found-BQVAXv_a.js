@@ -1,0 +1,1 @@
+import{o as e,t}from"./jsx-runtime-Bl5pGSXs.js";import{t as n}from"./ErrorPage-xbP7QaA8.js";var r=t(),i=e(function(){return r.jsx(n,{})});export{i as default};
